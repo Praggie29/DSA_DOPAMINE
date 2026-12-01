@@ -32,11 +32,7 @@ public:
             curr->next = newNode;
             curr = curr->next;
         }
-        if ( carry ) {
-            ListNode* newNode = new ListNode(carry);
-            curr -> next = newNode;
-            curr = curr -> next;
-        }
+        
         return dummy -> next;
     }
 };
