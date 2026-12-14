@@ -1,18 +1,24 @@
 class Solution {
 public:
     int numRescueBoats(vector<int>& people, int limit) {
-        sort(people.begin(), people.end());
-        int totalBoats = 0;
-        int left = 0;                  
-        int right = people.size() - 1; 
-        while (left <= right) {
-            if (people[left] + people[right] <= limit) {
-                left++; 
+        int n = people.size();
+        sort ( people.begin() , people.end() );
+        int minBoats = 0;
+        int i = 0 , j = n - 1;
+        while ( i <= j ) {
+            int sum = 0;
+            if ( i != j ) sum = people[i] + people[j];
+            else sum = people[i];
+            if ( sum <= limit ) {
+                minBoats ++;
+                i++;
+                j--;
             }
-            right--; 
-            totalBoats++;
+            else {
+                minBoats++;
+                j--;
+            }
         }
-        
-        return totalBoats;
+        return minBoats;
     }
 };
