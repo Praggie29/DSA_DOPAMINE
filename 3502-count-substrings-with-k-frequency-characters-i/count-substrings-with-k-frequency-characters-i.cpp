@@ -3,18 +3,17 @@ public:
     int numberOfSubstrings(string s, int k) {
         int n = s.size();
         int countSubstrings = 0;
-
-        for (int i = 0; i < n; i++) {
-            unordered_map<char, int> mpp;
-            for (int j = i; j < n; j++) {
-                mpp[s[j]]++;
-                if (mpp[s[j]] >= k) {
-                    countSubstrings += (n - j);
-                    break;
-                }
+        unordered_map <char,int> mpp;
+        int i = 0 , j = 0;
+        while ( j < n ) {
+            mpp[s[j]]++;
+            while ( mpp[s[j]] >= k ) {
+                countSubstrings += ( n - j );
+                mpp[s[i]]--;
+                i++;
             }
+            j++;
         }
-
         return countSubstrings;
     }
 };
