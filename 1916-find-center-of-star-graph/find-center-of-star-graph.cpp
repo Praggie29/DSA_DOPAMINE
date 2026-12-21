@@ -1,20 +1,24 @@
 class Solution {
 public:
     int findCenter(vector<vector<int>>& edges) {
-        unordered_map<int, int> degreeCount; 
-        for (const auto& edge : edges) {
-            degreeCount[edge[0]]++;
-            degreeCount[edge[1]]++;
+        unordered_map <int,vector<int>> mpp;
+        for ( auto &it : edges ) {
+            int u = it[0];
+            int v = it[1];
+            mpp[u].push_back(v);
+            mpp[v].push_back(u);
         }
-        
-        int targetSize = edges.size();
-        
-        for (const auto& it : degreeCount) {
-            if (it.second == targetSize) {
-                return it.first;
+        int freq = 0;
+        int val = 0;
+        for ( auto &it : mpp ) {
+            if ( it.second.size() > freq ) {
+                val = it.first;
+                freq = it.second.size();
+            }
+            else {
+                continue;
             }
         }
-        
-        return -1;
+        return val;
     }
 };
