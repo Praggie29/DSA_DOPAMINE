@@ -5,11 +5,14 @@ public:
         int maxWater = INT_MIN;
         int i = 0 , j = n - 1;
         while ( i < j ) {
-            int dis = j - i;
-            int mini = min ( height[i] , height[j] );
-            maxWater = max ( maxWater , mini * dis );
-            if ( height[i] < height[j] ) i++;
-            else j--;
+            if ( height[i] < height[j] ) {
+                maxWater = max ( maxWater , height[i] * ( j - i ) );
+                i++;
+            }
+            else {
+                maxWater = max ( maxWater , height[j] * ( j - i ) );
+                j--;
+            }
         }
         return maxWater;
     }
